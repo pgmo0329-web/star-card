@@ -31,7 +31,7 @@ button{font:600 16px/1.2 Hahmlet,serif;min-height:46px;padding:8px 20px;border-r
 .t{position:absolute;left:0;right:0;margin:0;padding:0 22px;text-align:center;pointer-events:none;text-shadow:0 1px 14px #02040c,0 0 3px #02040c;opacity:0;transform:translateY(8px);transition:opacity 1.1s,transform 1.3s}
 .t.v{opacity:1;transform:none}.t.q{transition-duration:.5s}
 #who{top:8.5vh;font-size:clamp(20px,5.6vw,28px);line-height:1.45}
-#who b{display:block;font-weight:600;font-size:clamp(56px,17.5vw,96px);line-height:1.2;color:var(--gold);background:linear-gradient(#fff6d8,#ffd27a 45%,#e79a35);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 16px #ffb84d88)}
+#who b{display:block;white-space:nowrap;font-weight:600;font-size:calc(var(--k,1)*clamp(56px,17.5vw,96px));line-height:1.2;color:var(--gold);background:linear-gradient(#fff6d8,#ffd27a 45%,#e79a35);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 16px #ffb84d88)}
 #who b i{font-style:normal;font-size:.5em;font-weight:600;-webkit-text-fill-color:var(--ink)}
 #hint{top:85vh;font-size:19px;font-weight:600;color:#ffe9b8}
 #greet{top:5.2vh;font-size:clamp(23px,6.6vw,34px);font-weight:600;letter-spacing:.02em}
@@ -42,7 +42,8 @@ button{font:600 16px/1.2 Hahmlet,serif;min-height:46px;padding:8px 20px;border-r
 @keyframes ring{0%{transform:scale(.5);opacity:0}25%{opacity:.8}100%{transform:scale(1.7);opacity:0}}
 #end{position:absolute;left:0;right:0;bottom:3.4vh;display:flex;gap:10px;justify-content:center}
 #snd{position:absolute;right:12px;bottom:3.4vh;width:46px;padding:0;display:grid;place-items:center;border-color:#ffffff33}#snd svg{width:20px}#snd[aria-pressed=false] .w{display:none}
-@media(min-aspect-ratio:1/1){#who{top:5vh;font-size:clamp(15px,3.5vh,28px)}#who b{font-size:clamp(40px,12.5vh,96px)}#greet{top:1.8vh;font-size:clamp(15px,4vh,34px)}#line{font-size:clamp(16px,3.8vh,27px);bottom:6vh}#line.big{font-size:clamp(20px,5vh,38px);bottom:14vh}#end{bottom:2.5vh}#hint{top:87vh;font-size:16px}}
+#line.last{bottom:12.5vh}
+@media(min-aspect-ratio:1/1){#line.last{bottom:14vh}#who{top:5vh;font-size:clamp(15px,3.5vh,28px)}#who b{font-size:calc(var(--k,1)*clamp(40px,12.5vh,96px))}#greet{top:1.8vh;font-size:clamp(15px,4vh,34px)}#line{font-size:clamp(16px,3.8vh,27px);bottom:6vh}#line.big{font-size:clamp(20px,5vh,38px);bottom:14vh}#end{bottom:2.5vh}#hint{top:87vh;font-size:16px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 <main id="stage">
@@ -53,7 +54,7 @@ button{font:600 16px/1.2 Hahmlet,serif;min-height:46px;padding:8px 20px;border-r
   <button id="star" type="button" aria-label="별 누르기"></button>
   <p class="t" id="hint">별을 눌러 보세요</p>
   <p class="t" id="line" aria-live="polite"></p>
-  <div id="end" hidden><button id="again" type="button">다시 보기</button><button id="mk" type="button">나도 보내기</button></div>
+  <div id="end" hidden><button id="mk" class="go" type="button">답장 쓰기</button><button id="again" type="button">다시 보기</button></div>
   <button id="snd" type="button" aria-label="음악" aria-pressed="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path class="w" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>
 </main>
 <style>
@@ -61,17 +62,27 @@ dialog{border:1px solid #ffffff2e;border-radius:22px;background:#0b1226;color:va
 dialog::backdrop{background:#02040cc4}
 form,#done{display:grid;gap:12px}h2{margin:0;font-size:24px;line-height:1.3;font-weight:800}
 dialog label{display:grid;gap:4px;font-size:15px}
-dialog input{font:400 18px Hahmlet,serif;width:100%;height:50px;border:1px solid #ffffff55;border-radius:12px;padding:0 14px;background:#050a18;color:var(--ink)}
+dialog input,textarea{font:400 18px Hahmlet,serif;width:100%;height:50px;border:1px solid #ffffff55;border-radius:12px;padding:0 14px;background:#050a18;color:var(--ink)}
 .go{background:var(--gold);border-color:var(--gold);color:#231300}
-#done{margin-top:14px}#link{word-break:break-all;user-select:all;-webkit-user-select:all;background:#050a18;border-radius:12px;padding:10px 14px;font-size:14px}
+textarea{height:auto!important;padding:12px 14px!important;line-height:1.6;resize:none;display:block}
+dialog{max-height:94vh;max-height:94dvh;overflow:auto}
+label[for=msg]{font-size:15px;margin-bottom:-8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#chips{display:flex;flex-wrap:wrap;gap:8px}#chips button{font-weight:400;font-size:15px;min-height:44px;padding:6px 14px;background:#ffffff10;border-color:#ffd27a66}
+#how{margin:0;font-size:16px}#done #link{font-size:13px;max-height:66px;overflow:auto;color:#ffffffa8}
+#link{word-break:break-all;user-select:all;-webkit-user-select:all;background:#050a18;border-radius:12px;padding:10px 14px;font-size:14px}
 #shut{width:100%;margin-top:12px}
 </style>
 <dialog id="dlg" aria-labelledby="dh">
-  <form id="form"><h2 id="dh">내 이름으로 보내기</h2>
-    <label>보내는 사람<input type="text" id="by" maxlength="8" autocomplete="off" required></label>
-    <label>받는 사람<input type="text" id="to" maxlength="12" autocomplete="off" required></label>
-    <button class="go">링크 만들기</button></form>
-  <div id="done" hidden><output id="link"></output><button class="go" id="copy" type="button">링크 복사</button></div>
+  <form id="form"><h2 id="dh">답장 쓰기</h2>
+    <label for="msg">하고 싶은 말</label>
+    <textarea id="msg" maxlength="100" rows="4" required placeholder="마음을 적어 주세요"></textarea>
+    <div id="chips" aria-label="자주 쓰는 말"></div>
+    <div class="two"><label>받는 사람<input type="text" id="to" maxlength="12" autocomplete="off" required></label>
+    <label>보내는 사람<input type="text" id="by" maxlength="10" autocomplete="off" required></label></div>
+    <button class="go">답장 카드 만들기</button></form>
+  <div id="done" hidden><h2>카드가 완성됐어요</h2><p id="how"></p>
+    <button class="go" id="send" type="button">보내기</button><button id="copy" type="button">링크 복사</button><output id="link"></output>
+    <button id="edit" type="button">고쳐 쓰기</button></div>
   <button id="shut" type="button">닫기</button>
 </dialog>
 <script>
@@ -81,6 +92,8 @@ const DEFAULT={by:'박권모',to:'엄마, 아빠'};
 const LETTER=['올 한 해도 늘 제 편이 되어 주셔서 고맙습니다.','새해에는 더 건강하시고 더 많이 웃으세요.'];
 const LAST=to=>to+' 사랑해요';
 const OTHER=['올 한 해 정말 고마웠어요.','새해에는 좋은 일만 가득하길 바라요.'],OTHER_LAST=to=>to+', 늘 고마워요';
+// 답장 창에서 한 번에 넣을 수 있는 말: 부모님용, 그 밖의 경우
+const QUICK=['고맙다, 사랑한다','우리 권모 덕분에 행복해','밥 잘 챙겨 먹어','건강이 최고야'],QUICK2=['정말 고마워요','사랑해요','새해 복 많이 받아요','늘 건강해요'];
 const PAGE='https://pgmo0329-web.github.io/star-card/';
 const now=new Date(),mo=now.getMonth(),GREET=mo===11&&now.getDate()>26?'따뜻한 연말 보내세요':mo<2?'새해 복 많이 받으세요':'메리 크리스마스';
 
@@ -275,18 +288,25 @@ function move(dt){
 }
 const show=(id,v,t)=>{const e=$(id);if(t!=null)e.textContent=t;e.classList.toggle('v',v)};
 const ga=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?'이':'가'};
-const say=(t,big)=>{show('line',false);setTimeout(()=>{$('line').className='t'+(big?' big':'');$('line').textContent=t;void $('line').offsetWidth;$('line').classList.add('v')},still?0:900)};
+const pages=m=>{                                                       // 긴 답장은 읽기 좋게 나눠서 보여 주기
+  const o=[];for(const p of m.split(/\n+|(?<=[.!?~。])\s+/)){let c='';for(const w of p.trim().split(/\s+/)){if(c&&(c+' '+w).length>34){o.push(c);c=w}else c=c?c+' '+w:w;while(c.length>40){o.push(c.slice(0,34));c=c.slice(34)}}if(c)o.push(c)}return o};
+const say=(t,big)=>{show('line',false);setTimeout(()=>{$('line').className='t'+(big?' '+big:'');$('line').textContent=t;void $('line').offsetWidth;$('line').classList.add('v')},still?0:900)};
 function intro(){
   live=false;clock=0;rev=0;cues=[];sparks=[];LY=-1;$('end').hidden=true;$('star').hidden=false;$('star').disabled=false;show('line',false);show('greet',false,GREET);
-  $('h').textContent=who.by+ga(who.by)+' '+who.to+'께 선물을 보냈어요';
-  const b=document.createElement('b'),i=document.createElement('i');b.append(who.by);i.textContent=ga(who.by);b.append(i);$('who').replaceChildren(b,who.to+'께',document.createElement('br'),'선물을 보냈어요');$('who').classList.remove('q');
+  const what=who.reply?'답장을 보냈어요':'선물을 보냈어요',dear=who.to+(who.msg&&who.to!==DEFAULT.to?'에게':'께');
+  $('h').textContent=who.by+ga(who.by)+' '+dear+' '+what;
+  const b=document.createElement('b'),i=document.createElement('i');b.append(who.by);i.textContent=ga(who.by);b.append(i);b.style.setProperty('--k',Math.min(1,3.6/([...who.by].reduce((n,c)=>n+(/[\s,.]/.test(c)?.4:1),0)+.4)));
+  $('who').replaceChildren(b,dear,document.createElement('br'),what);$('who').classList.remove('q');
   void $('who').offsetWidth;show('who',true);show('hint',true);writeName();
 }
 function begin(){
   if(live)return;live=true;clock=0;$('star').disabled=true;$('star').hidden=true;$('who').classList.add('q');show('who',false);show('hint',false);$('snd').hidden=false;music();burst(star.x,star.y,150,330);
   const T=still?.2:.35+CLIMB,parents=who.to===DEFAULT.to,L=parents?LETTER:OTHER,cue=(t,f)=>cues.push([t,f]);
   cue(T,()=>{burst(star.x,star.y,420,520,150);shine()});cue(T+.5,()=>show('greet',true));
-  let t=T+4.200;L.forEach(s=>{cue(t,()=>say(s));t+=5.200});cue(t,()=>say((parents?LAST:OTHER_LAST)(who.to),true));cue(t+3.200,()=>{$('end').hidden=false});
+  let t=T+4.200;
+  if(who.msg){const q=pages(who.msg);q.forEach((m,i)=>{const end=i===q.length-1;cue(t,()=>say(m,end?(m.length<13?'big':'last'):''));t+=end?3:2.800+m.length*.1})}
+  else{L.forEach(s=>{cue(t,()=>say(s));t+=5.200});cue(t,()=>say((parents?LAST:OTHER_LAST)(who.to),'big'));t+=3.200}
+  cue(t,()=>{$('end').hidden=false});
 }
 let last=0,slow=0;
 function frame(ms){
@@ -319,24 +339,37 @@ function music(){if(ac){if(want)ac.resume();return}
 $('snd').onclick=()=>{want=!want;$('snd').setAttribute('aria-pressed',want);want?ac?.resume():ac?.suspend()};
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():want&&ac.resume()});
 
-/* ───── 이름 바꾼 링크 ───── */
-const enc=s=>[...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,'0')).join('');
-const dec=(h,n)=>[...new TextDecoder().decode(new Uint8Array((h.match(/../g)||[]).map(x=>parseInt(x,16))))].slice(0,n).join('');
-function read(){const m=location.hash.match(/^#([0-9a-f]{2,80})-([0-9a-f]{2,120})$/);who=m?{by:dec(m[1],8),to:dec(m[2],12)}:{...DEFAULT};intro()}
-$('mk').onclick=()=>$('dlg').showModal();$('shut').onclick=()=>$('dlg').close();
-$('form').onsubmit=e=>{e.preventDefault();const b=$('by').value.trim(),t=$('to').value.trim();if(!b||!t)return;const base=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)?location.href.split('#')[0]:PAGE;$('link').textContent=`${base}#${enc(b)}-${enc(t)}`;$('copy').textContent='링크 복사';$('done').hidden=false};
-$('form').oninput=()=>{$('done').hidden=true};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('link').textContent);$('copy').textContent='복사했어요'}catch{getSelection().selectAllChildren($('link'));$('copy').textContent='위 주소를 길게 눌러 복사해 주세요'}};
+/* ───── 답장 쓰기: 내용은 서버 없이 링크 안에만 담깁니다 ───── */
+const hosted=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname);
+const pack=o=>{const t=[o.reply?1:0,o.by,o.to,o.msg].join('\u0001');let b='';for(const c of t.split('')){const n=c.charCodeAt(0);b+=String.fromCharCode(n>>8,n&255)}return'r'+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')+'z'};
+const unpack=h=>{const b=atob(h.replace(/-/g,'+').replace(/_/g,'/'));let t='';for(let i=0;i+1<b.length;i+=2)t+=String.fromCharCode(b.charCodeAt(i)<<8|b.charCodeAt(i+1));const[k,by,to,...m]=t.split('\u0001');if(!by||!to)throw 0;return{reply:k==='1',by:by.slice(0,10),to:to.slice(0,12),msg:m.join(' ').slice(0,100)}};
+function read(){const m=location.hash.match(/^#r([A-Za-z0-9_-]{8,900})z$/);who={...DEFAULT};if(m)try{who=unpack(m[1])}catch{}intro()}
+let asReply='',shareUrl='';
+function compose(){
+  const mom=!who.msg&&who.by===DEFAULT.by,n=[...who.by];asReply=mom&&n.length===3?n.slice(1).join(''):who.by;
+  if(!$('msg').value){$('to').value=asReply;$('by').value=who.to}
+  $('chips').replaceChildren(...(mom?QUICK:QUICK2).map(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>{const v=$('msg').value.trimEnd();$('msg').value=(v?v+(/[.!?~]$/.test(v)?' ':'. '):'').concat(q).slice(0,100)};return b}));
+  $('form').hidden=false;$('done').hidden=true;$('dlg').showModal();
+}
+$('mk').onclick=compose;$('shut').onclick=()=>$('dlg').close();$('edit').onclick=()=>{$('form').hidden=false;$('done').hidden=true};
+$('form').onsubmit=e=>{e.preventDefault();const by=$('by').value.trim(),to=$('to').value.trim(),msg=$('msg').value.trim();if(!by||!to||!msg)return;
+  const reply=to===asReply,base=hosted?location.href.split('#')[0].replace(/[^/]*$/,'')+(reply?'reply/':'card/'):PAGE;
+  shareUrl=base+'#'+pack({reply,by,to,msg});$('link').textContent=shareUrl;$('copy').textContent='링크 복사';
+  const can=hosted&&!!navigator.share;$('send').hidden=!can;$('copy').className=can?'':'go';
+  $('how').textContent=can?'보내기를 누르고 카카오톡을 고르면 돼요.':'링크를 복사해서 카카오톡 대화창에 붙여 넣으세요.';
+  $('form').hidden=true;$('done').hidden=false;$('dlg').scrollTop=0};
+$('send').onclick=async()=>{const b=$('by').value.trim();try{await navigator.share({text:b+ga(b)+' '+($('to').value.trim()===asReply?'답장을':'선물을')+' 보냈어요',url:shareUrl})}catch(e){if(e.name!=='AbortError'){$('send').hidden=true;$('copy').className='go';$('how').textContent='링크를 복사해서 카카오톡 대화창에 붙여 넣으세요.'}}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(shareUrl);$('copy').textContent='복사했어요'}catch{getSelection().selectAllChildren($('link'));$('copy').textContent='아래 주소를 길게 눌러 복사해 주세요'}};
 addEventListener('hashchange',read);
 
 /* ───── 시작 ───── */
 function setup(){measure();$('gl').width=W*dpr;$('gl').height=H*dpr;backdrop();writeName()}
-let pw=innerWidth,ph=innerHeight,rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==pw||Math.abs(innerHeight-ph)>4){pw=innerWidth;ph=innerHeight;setup()}},150)});
+let pw=innerWidth,ph=innerHeight,rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('dlg').open&&innerWidth===pw)return;if(innerWidth!==pw||Math.abs(innerHeight-ph)>4){pw=innerWidth;ph=innerHeight;setup()}},150)});
 $('gl').addEventListener('webglcontextlost',e=>e.preventDefault());$('gl').addEventListener('webglcontextrestored',()=>{initGL();setup()});
 initGL();setup();
 const hot=window.claude?.hot;
-function start(d){read();if(d){$('by').value=d.by||'';$('to').value=d.to||'';if(d.open)$('dlg').showModal()}requestAnimationFrame(frame)}
-hot?.snapshot?.(()=>({by:$('by').value,to:$('to').value,open:$('dlg').open}));
+function start(d){read();if(d){$('msg').value=d.msg||'';if(d.open)compose();if(d.msg){$('by').value=d.by;$('to').value=d.to}}requestAnimationFrame(frame)}
+hot?.snapshot?.(()=>({by:$('by').value,to:$('to').value,msg:$('msg').value,open:$('dlg').open}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 document.fonts?.load('600 100px Hahmlet',who.by+DEFAULT.by).then(writeName).catch(()=>{});
 }
