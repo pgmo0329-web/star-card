@@ -567,7 +567,7 @@ function intro(){
   if(!gl){$('flat').classList.remove('lit');$('nm').classList.remove('v');$('nm').textContent=who.by;$('nm').style.setProperty('--k',b.style.getPropertyValue('--k'))}
   void $('who').offsetWidth;show('who',true);show('hint',true);writeName();place();if(gl)point(big);waitFor(24,touchBox,()=>{$('hint').firstChild.textContent='화면을 아무 데나 눌러 주세요'});
 }
-function touchBox(){if(live||pre>=0)return;stopWait();pre=0;$('box').disabled=true;point();show('hint',false);$('who').classList.add('q');show('who',false);music();for(let i=0;i<10;i++)if(ac)bell(hz('CDEGA'[i%5],i/5|0),ac.currentTime+.04+i*.09,.035+i*.007,1)}
+function touchBox(){if(live||pre>=0)return;stopWait();pre=0;$('box').disabled=true;point();show('hint',false);$('who').classList.add('q');show('who',false);music();for(let i=0;i<10;i++)if(ac)bell(hz('CDEGA'[i%5],i/5|0),ac.currentTime+.04+i*.09,.09+i*.014,1.200)}
 function begin(){
   live=true;clock=0;$('box').hidden=true;const m=mouth();burst(m[0],m[1],800,820,240,640);flash(m[0],m[1]);view.quake=1;boom(0);
   const T=still?.2:OPEN+.35+CLIMB,cue=(t,f)=>cues.push([t,f]);
@@ -630,7 +630,9 @@ function boom(d){if(!ac)return;const t=ac.currentTime+.02+d,n=ac.createBufferSou
 function music(){if(ac){if(!bus&&song<SONGS.length)playSong();else ac.resume();return}
   try{ac=new(window.AudioContext||window.webkitAudioContext)();const m=ac.createGain();m.gain.value=.85;m.connect(ac.destination);out=ac.createGain();out.connect(m);
     const c=ac.createConvolver(),n=ac.sampleRate*3.200|0,b=ac.createBuffer(2,n,ac.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3}
-    c.buffer=b;const w=ac.createGain();w.gain.value=.55;out.connect(c).connect(w).connect(m);ac.resume();bus=ac.createGain();bus.connect(out);verse(ac.currentTime+1.200,bus)}catch{ac=null}}
+    c.buffer=b;const w=ac.createGain();w.gain.value=.55;out.connect(c).connect(w).connect(m);ac.resume();bus=ac.createGain();bus.connect(out);verse(ac.currentTime+.350,bus)}catch{ac=null}}
+// 소리가 막혔거나 전화로 끊겼으면, 다음에 화면을 누를 때 바로 되살리기
+for(const t of['touchend','pointerup','click'])addEventListener(t,()=>{if(ac&&ac.state!=='running')ac.resume().catch(()=>{})},true);
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 
 /* ───── 빛 편지 링크: 글씨는 서버 없이 링크 안에만 담깁니다 ───── */
