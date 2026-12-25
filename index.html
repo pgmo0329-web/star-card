@@ -40,6 +40,8 @@ button{font:600 16px/1.2 Hahmlet,serif;min-height:46px;padding:8px 20px;border-r
 #star{position:absolute;left:0;top:0;width:150px;height:150px;margin:-75px 0 0 -75px;padding:0;border:0;background:none;border-radius:50%}
 #star::before,#star::after{content:"";position:absolute;inset:33px;border:1.500px solid #ffe3a4;border-radius:50%;opacity:0;animation:ring 2.4s ease-out infinite}#star::after{animation-delay:1.2s}
 @keyframes ring{0%{transform:scale(.5);opacity:0}25%{opacity:.8}100%{transform:scale(1.7);opacity:0}}
+#flat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}#flat img+img{opacity:0;transition:opacity 3.5s 1s}#flat.lit img+img{opacity:1}
+#nm{position:absolute;left:0;right:0;top:18.3vh;margin:0;transform:translateY(-50%);text-align:center;white-space:nowrap;pointer-events:none;font-weight:600;line-height:1.25;font-size:min(calc(var(--k,1)*25vw),16vh);background:linear-gradient(#fff6cc 25%,#ffb545 78%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 14px #ffb040b0);clip-path:inset(-30% 100% -30% 0)}#nm.v{clip-path:inset(-30% 0 -30% 0);transition:clip-path 2.2s linear}#nm:empty{display:none}
 #end{position:absolute;left:0;right:0;bottom:3.4vh;display:flex;gap:10px;justify-content:center}
 #snd{position:absolute;right:12px;bottom:3.4vh;width:46px;padding:0;display:grid;place-items:center;border-color:#ffffff33}#snd svg{width:20px}#snd[aria-pressed=false] .w{display:none}
 #line.last{bottom:12.5vh}
@@ -47,10 +49,10 @@ button{font:600 16px/1.2 Hahmlet,serif;min-height:46px;padding:8px 20px;border-r
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 <main id="stage">
-  <canvas id="gl"></canvas>
+  <canvas id="gl"></canvas><div id="flat" hidden></div>
   <h1 class="sr" id="h"></h1>
   <p class="t" id="who"></p>
-  <p class="t" id="greet"></p>
+  <p class="t" id="greet"></p><p id="nm" aria-hidden="true"></p>
   <button id="star" type="button" aria-label="별 누르기"></button>
   <p class="t" id="hint">별을 눌러 보세요</p>
   <p class="t" id="line" aria-live="polite"></p>
@@ -202,7 +204,7 @@ const buf=(d,u)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.
 function tex(t,cv){t=t||gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t}
 const MAXP=8000,dyn=new Float32Array(MAXP*7);let dn=0;
 function initGL(){
-  gl=$('gl').getContext('webgl',{alpha:false,antialias:true,depth:true});if(!gl)return;
+  gl=$('gl').getContext('webgl',{alpha:false,antialias:true,depth:true});if(!gl){const f=$('flat');f.hidden=false;f.innerHTML='<img src="dark.jpg" alt=""><img src="lit.jpg" alt="">';return}
   P={n:prog(VS_N,FS_C),b:prog(VS_B,FS_B),l:prog(VS_L,FS_L),p:prog(VS_P,FS_P),bg:prog(VS_Q,FS_BG),s:prog(VS_Q,FS_S),t:prog(VS_Q,FS_T)};
   needles=needles||grow();nN=needles.length/16;bgT=nmT=null;
   B={n:buf(needles),b:buf(new Float32Array(balls.flat())),l:buf(new Float32Array(lamps.flat())),q:buf(new Float32Array([-1,-1,1,-1,-1,1,1,1])),p:buf(dyn.byteLength,gl.DYNAMIC_DRAW)};
@@ -297,12 +299,13 @@ function intro(){
   $('h').textContent=who.by+ga(who.by)+' '+dear+' '+what;
   const b=document.createElement('b'),i=document.createElement('i');b.append(who.by);i.textContent=ga(who.by);b.append(i);b.style.setProperty('--k',Math.min(1,3.6/([...who.by].reduce((n,c)=>n+(/[\s,.]/.test(c)?.4:1),0)+.4)));
   $('who').replaceChildren(b,dear,document.createElement('br'),what);$('who').classList.remove('q');
+  if(!gl){$('flat').classList.remove('lit');$('nm').classList.remove('v');$('nm').textContent=who.by;$('nm').style.setProperty('--k',b.style.getPropertyValue('--k'))}
   void $('who').offsetWidth;show('who',true);show('hint',true);writeName();
 }
 function begin(){
   if(live)return;live=true;clock=0;$('star').disabled=true;$('star').hidden=true;$('who').classList.add('q');show('who',false);show('hint',false);$('snd').hidden=false;music();burst(star.x,star.y,150,330);
   const T=still?.2:.35+CLIMB,parents=who.to===DEFAULT.to,L=parents?LETTER:OTHER,cue=(t,f)=>cues.push([t,f]);
-  cue(T,()=>{burst(star.x,star.y,420,520,150);shine()});cue(T+.5,()=>show('greet',true));
+  cue(T,()=>{burst(star.x,star.y,420,520,150);shine()});cue(T+.5,()=>show('greet',true));if(!gl){$('flat').classList.add('lit');cue(T+.9,()=>$('nm').classList.add('v'))}
   let t=T+4.200;
   if(who.msg){const q=pages(who.msg);q.forEach((m,i)=>{const end=i===q.length-1;cue(t,()=>say(m,end?(m.length<13?'big':'last'):''));t+=end?3:2.800+m.length*.1})}
   else{L.forEach(s=>{cue(t,()=>say(s));t+=5.200});cue(t,()=>say((parents?LAST:OTHER_LAST)(who.to),'big'));t+=3.200}
