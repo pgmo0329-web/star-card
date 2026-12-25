@@ -36,7 +36,8 @@ button{font:600 16px/1.2 Hahmlet,serif;min-height:46px;padding:8px 20px;border-r
 #who b i{font-style:normal;font-size:.5em;-webkit-text-fill-color:var(--ink)}
 #hint{top:86vh;font-size:22px;line-height:1.4;font-weight:600;color:#ffe9b8}
 #greet{top:5.2vh;font-size:clamp(23px,6.6vw,34px);font-weight:600;letter-spacing:.02em}
-#line{bottom:5.500vh;white-space:pre-line;font-size:clamp(21px,5.7vw,28px);line-height:1.45}
+main:has(#bar:not([hidden])) .gb span{opacity:0!important}
+#line{bottom:5vh;white-space:pre-line;font-size:clamp(21px,5.7vw,28px);line-height:1.45}
 #line.big{font-weight:800;font-size:clamp(27px,7.6vw,40px);bottom:12.5vh}
 #flat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}#flat img+img{opacity:0;transition:opacity 3.5s 1s}#flat.lit img+img{opacity:1}
 #nm{position:absolute;left:0;right:0;top:18.3vh;margin:0;transform:translateY(-50%);text-align:center;white-space:nowrap;pointer-events:none;line-height:1.25;font-size:min(calc(var(--k,1)*25vw),16vh);clip-path:inset(-30% 100% -30% 0)}#nm.v{clip-path:inset(-30% 0 -30% 0);transition:clip-path 2.2s linear}#nm:empty{display:none}
@@ -68,16 +69,16 @@ button{font:600 16px/1.2 Hahmlet,serif;min-height:46px;padding:8px 20px;border-r
 .lan{position:absolute;bottom:-150px;width:96px;height:122px;pointer-events:none;border-radius:44% 44% 26% 26%/34% 34% 14% 14%;background:radial-gradient(ellipse at 50% 88%,#fff6cf,#ffb84e 34%,#e8742099 78%,#b94a1299);box-shadow:0 0 44px #ff9f3f99,inset 0 0 18px #fff0b866;animation:up var(--d,13s) linear both}
 @keyframes up{0%{transform:translate(0,0) scale(var(--s,1))}30%{transform:translate(18px,-38vh) scale(calc(var(--s,1)*.82))}65%{transform:translate(-14px,-80vh) scale(calc(var(--s,1)*.55))}92%{opacity:1}100%{transform:translate(10px,-125vh) scale(calc(var(--s,1)*.3));opacity:0}}
 /* 열어 보는 카드 */
-dialog{border:0;padding:0;background:none;color:var(--ink);width:min(90vw,400px);max-height:94vh;max-height:94dvh;overflow:auto;text-align:center}
+dialog .acts:last-child{position:sticky;bottom:6px}dialog{border:0;padding:0;background:none;color:var(--ink);width:min(90vw,400px);max-height:94vh;max-height:94dvh;overflow:auto;text-align:center}
 dialog::backdrop{background:#02040cb8}
 dialog[open]{animation:pop .7s cubic-bezier(.2,1.3,.4,1)}@keyframes pop{from{transform:translateY(60px) scale(.6);opacity:0}}
-.sheet{padding:30px 24px 26px;border-radius:8px;color:#33251a;background:linear-gradient(#fffaf0,#f6e8cc);box-shadow:0 18px 60px #000,inset 0 0 50px #d9b77a4d}
-.sheet p{margin:0;font:400 27px/1.48 "Nanum Pen Script",cursive;text-align:left;white-space:pre-line}
-.sheet .sg{text-align:right;font-size:38px;color:#9a2a22;margin-top:10px}
+.sheet{padding:min(30px,3.600vh) 24px min(26px,3vh);border-radius:8px;color:#33251a;background:linear-gradient(#fffaf0,#f6e8cc);box-shadow:0 18px 60px #000,inset 0 0 50px #d9b77a4d}
+.sheet p{margin:0;font:400 min(27px,3.5vh)/1.4 "Nanum Pen Script",cursive;text-align:left;white-space:pre-line}
+.sheet .sg{text-align:right;font-size:min(38px,5.200vh);color:#9a2a22;margin-top:10px}
 .sheet i{display:block;width:62px;height:62px;margin:-6px auto 12px;border-radius:50%;font:800 25px/62px Hahmlet,serif;color:#ffe2a8;background:radial-gradient(circle at 36% 30%,#e0453c,#8f1512 72%);box-shadow:0 3px 8px #0006,inset 0 0 0 5px #7d100e80}
 .acts{display:flex;gap:9px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-.guide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px 22px 30px;text-align:center;background:radial-gradient(circle at 50% 42%,#0a1430d9,#03060ff2 75%);animation:fade .5s}@keyframes fade{from{opacity:0}}
-.guide svg{width:min(62vw,30vh,250px);height:auto;overflow:visible}
+.guide{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;padding:22px 22px 30px;text-align:center;background:radial-gradient(circle at 50% 42%,#0a1430d9,#03060ff2 75%);animation:fade .5s}@keyframes fade{from{opacity:0}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.guide>*{flex:none}.guide .go{position:sticky;bottom:0}.guide svg{width:min(62vw,25vh,250px);height:auto;overflow:visible}
 .guide h2,.done h2{margin:0;font-size:clamp(27px,7.6vw,38px);line-height:1.3;font-weight:800;color:#ffe3a1}
 .guide p{margin:0;font-size:clamp(21px,5.8vw,28px);line-height:1.55;white-space:pre-line}
 .guide small{font-size:17px;line-height:1.5;color:#fff8ecc9;max-width:21em;white-space:pre-line}
@@ -106,7 +107,7 @@ dialog[open]{animation:pop .7s cubic-bezier(.2,1.3,.4,1)}@keyframes pop{from{tra
   <p class="t" id="who"></p>
   <p class="t" id="greet"></p><p id="nm" class="gold" aria-hidden="true"></p>
   <button class="gb" id="box" type="button" aria-label="선물 상자 열기"></button>
-  <p class="t" id="hint">선물 상자를 손가락으로 눌러 주세요<br><small>소리를 켜면 더 좋아요</small></p>
+  <p class="t" id="hint">선물 상자를 눌러 주세요<br><small>소리를 켜면 더 좋아요</small></p>
   <div id="gifts"></div>
   <p class="t" id="line" aria-live="polite"></p>
   <div id="bar" hidden><button id="cLight" type="button">전구 색 바꾸기</button><button id="cSong" type="button">다른 노래 듣기</button><button id="cPhoto" type="button">사진으로 남기기</button><button id="again" type="button">처음부터 보기</button></div>
@@ -132,8 +133,8 @@ const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t
 let who={...DEFAULT};
 
 /* ───── 화면과 카메라 ───── */
-let W,H,dpr,S,S0,hor,hor0;const D=9,EYE=.9,TOP=4.32;
-function measure(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);hor=H*.668;hor0=hor;S0=S=Math.min(W*.92/3.3,H*.425/TOP)}
+let cap=2,W,H,dpr,S,S0,hor,hor0;const D=9,EYE=.9,TOP=4.32;
+function measure(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,cap);hor=H*.668;hor0=hor;S0=S=Math.min(W*.92/3.3,H*.425/TOP)}
 const project=(x,y,z)=>{const k=D/(D+z);return[W/2+x*S*k,hor-(y-EYE)*S*k,k]};
 
 /* ───── 나무: 가지, 잔가지, 바늘잎을 하나씩 ───── */
@@ -426,7 +427,7 @@ function openGift(g){
   if(!g.seen){burst(x,y-q*.7,120,240,240,360);shell(x,H*(.16+Math.random()*.12),.1,.9);view.quake=.5}g.to=1;g.seen=true;g.btn.classList.add('o');g.btn.setAttribute('aria-label',g.label);chime(gifts.indexOf(g)+2);
   setTimeout(()=>{g.busy=false;FEATURE[g.k]()},still?0:820);
 }
-const back=()=>{const n=gifts.find(g=>!g.seen);$('bar').hidden=!!n;if(n)say('다음 선물이에요\n화면을 눌러 주세요');else show('line',false);point(n);if(n)waitFor(16,()=>openGift(n));else stopWait()};
+const back=()=>{const n=gifts.find(g=>!g.seen);$('bar').hidden=!!n;if(n)say('화면을 눌러 주세요');else show('line',false);point(n);if(n)waitFor(16,()=>openGift(n));else stopWait()};
 const nextGift=()=>{const n=gifts.find(g=>!g.seen);if(n)setTimeout(()=>{if(!mode&&!$('dlg').open)openGift(n)},still?0:1100)};
 // 다음에 누를 곳을 가리키는 손
 const HAND='<path d="M24 8c4-1 7 1 8 5l5 21 1-5c1-4 9-3 9 2v5c2-4 10-2 10 3v5c3-3 9-1 9 4v13c0 14-8 23-22 23-10 0-16-4-21-12L10 52c-3-5 3-11 8-7l7 6-8-35c-1-4 3-7 7-8z" fill="#fff" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round"/>';
@@ -434,11 +435,12 @@ $('hand').innerHTML=`<svg viewBox="0 0 74 86">${HAND}</svg>`;
 function point(g){const h=$('hand');if(!g){h.classList.remove('v');return}const[x,y,q]=g.big?at(0,0,big.z,big.s):at(g.x,0,g.z,g.s);h.style.transform=`translate(${x+q*(g.big?.12:.02)}px,${y-q*(g.big?.55:.62)}px)`;h.style.width=g.big?'76px':'54px';h.classList.add('v')}
 
 /* ───── 선물 속에 든 것 ───── */
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.textContent=html;return e};
 const btn=(t,f,go)=>{const b=el('button',go?'go':'',t);b.type='button';b.onclick=f;return b};
 const acts=(...b)=>{const d=el('div','acts');d.append(...b);return d};
 let toastT;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('v');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('v'),2800)};
-function sheet(...n){$('dlg').replaceChildren(...n);$('dlg').showModal();document.activeElement?.blur?.()}
+function sheet(...n){$('dlg').replaceChildren(...n);$('dlg').showModal();document.activeElement?.blur?.();$('dlg').scrollTop=0}
 $('dlg').addEventListener('close',()=>{const s=$('dlg').querySelector('.sheet');$('dlg').replaceChildren();if(s){stopWait();finale()}});
 function finale(){back();show('line',false);show('greet',false);nameT=0;$('bar').hidden=true;flareUp=1.300;view.w=2;boom(0);shine();for(let i=0;i<10;i++)shell(null,null,i*.45);
   if(gl)cues.push([clock+.7,()=>shape(textDots('사랑해요',H*.19,900),0,[1,.22,.45])]);cues.push([clock+5.600,()=>{nameT=1;show('greet',true);back()}]);cues.sort((a,b)=>a[0]-b[0])}
@@ -461,8 +463,8 @@ const SAY={
   candle:['소원을 빌어 보세요','생일 초를 끄듯이\n폰 아래쪽에 입을 가까이 대고\n후~ 불면 촛불이 꺼져요','mic'],
   write:['하늘에 글씨를 써 보세요','종이에 쓰듯이\n손가락으로 화면에 쓰면\n그대로 불꽃놀이가 돼요','']
 };
-function guide(k,start){const g=el('div','guide'),[a,b,n]=SAY[k],s=el('div');s.innerHTML=`<svg viewBox="0 0 200 206">${ART[k]}</svg>`;const ask=n==='mic'?!!navigator.mediaDevices?.getUserMedia:n==='globe'?!!window.DeviceMotionEvent?.requestPermission:false;
-  const run=()=>{stopWait();start()},go=btn('시작하기',run,1);go.className='go xl';g.append(el('small','',['첫','두','세','네','다섯'][gifts.findIndex(x=>x.k===k)]+' 번째 선물'),s.firstChild,el('h2','',a),el('p','',b));if(ask)g.append(el('small','',n==='mic'?'마이크를 써도 되냐고 물으면 「허용」을 눌러 주세요.\n소리는 녹음하지 않아요.':'동작을 써도 되냐고 물으면 「허용」을 눌러 주세요.'));g.append(go);g.onclick=e=>{if(e.target.tagName!=='BUTTON')run()};enter('guide',g);waitFor(16,run,()=>{go.textContent='여기를 눌러 시작'})}
+function guide(k,start){const g=el('div','guide'),s=el('div');let[a,b,n]=SAY[k];s.innerHTML=`<svg viewBox="0 0 200 206">${ART[k]}</svg>`;const ask=n==='mic'?!!navigator.mediaDevices?.getUserMedia:n==='globe'?ios&&!!window.DeviceMotionEvent?.requestPermission:false;
+  const run=()=>{stopWait();start()},go=btn('시작하기',run,1);if(k==='candle'&&!navigator.mediaDevices?.getUserMedia)b='소원을 빌고\n후~ 불면서 화면을 톡 누르면\n촛불이 꺼져요';go.className='go xl';g.append(el('small','',['첫','두','세','네','다섯'][gifts.findIndex(x=>x.k===k)]+' 번째 선물'),s.firstChild,el('h2','',a),el('p','',b));if(ask)g.append(el('small','',n==='mic'?'마이크를 써도 되냐고 물으면 「허용」을 눌러 주세요.\n소리는 녹음하지 않아요.':'동작을 써도 되냐고 물으면 「허용」을 눌러 주세요.'));g.append(go);g.onclick=e=>{if(e.target.tagName!=='BUTTON')run()};enter('guide',g);waitFor(16,run,()=>{go.textContent='여기를 눌러 시작'})}
 // 끝난 뒤: 칭찬 한마디 + 큰 버튼
 function done(t,...more){if(!mode)return;$('mode').querySelectorAll('.tools,.done,#meter,#skip,p').forEach(e=>e.remove());const d=el('div','done'),next=gifts.some(g=>!g.seen);d.append(el('h2','',t),...more,btn(next?'다음 선물 열기':'처음 화면으로',leave,!more.some(b=>b.className==='go')));$('mode').append(d);waitFor(more.some(b=>b.className==='go')?30:15,leave)}
 let helper=null,wait=0,auto=null;
@@ -477,7 +479,7 @@ async function send(text,url){                                          // 카�
 }
 const given=n=>[...n].length===3&&/^[가-힣]+$/.test(n)?[...n].slice(1).join(''):n;
 const FEATURE={
-  letter(){const s=el('div','sheet'),a=el('p','',who.to+'께\n\n'+LETTER),b=el('p','sg',who.by+' 올림');s.append(el('i','',[...who.by].pop()),a,b);const c=btn('다 읽었어요',()=>$('dlg').close(),1);c.className='go xl';sheet(s,acts(c));waitFor(75,()=>$('dlg').close())},
+  letter(){const s=el('div','sheet'),a=el('p','',who.to+'께\n'+LETTER),b=el('p','sg',who.by+' 올림');s.append(el('i','',[...who.by].pop()),a,b);const c=btn('다 읽었어요',()=>$('dlg').close(),1);c.className='go xl';sheet(s,acts(c));waitFor(75,()=>$('dlg').close())},
 
   // 손가락으로 하늘에 쓰기 → 불꽃으로 터짐 → 보내기
   write(){guide('write',function pad(){ink=[];redot();inkN=1e9;const h=tip('손가락으로 써 보세요\n예) 사랑해, 하트','9vh');h.id='wh';
@@ -496,8 +498,8 @@ const FEATURE={
     const sp=el('div');sp.id='spot';sp.hidden=true;sp.innerHTML='<span>여기 폰 아래쪽에 대고 후~</span><svg viewBox="0 0 132 74"><circle class="rg" cx="66" cy="58" r="15" fill="none" stroke="#ffd27a" stroke-width="3"/><g class="ar" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14v32M9 34l13 14 13-14M110 14v32M97 34l13 14 13-14"/></g><rect x="57" y="22" width="18" height="30" rx="9" fill="#ffd27a"/><path d="M49 40c0 24 34 24 34 0M66 58v9M55 68h22" fill="none" stroke="#ffd27a" stroke-width="5" stroke-linecap="round"/></svg>';
     const h=tip('눈을 감고\n소원을 하나 빌어 보세요','9vh'),m=el('div'),n=el('div','gold','3');h.id='ch';m.id='meter';n.id='count';m.hidden=true;const l=el('span','','바람 세기'),i=el('i');l.id='ml';i.append(el('b'));m.append(l,i);
     blow={b:0,hold:0,out:false,press:false,ready:false};enter('candle',c,h,n,m,sp);mic(h,m);
-    later(1.500,()=>{n.textContent='2'});later(3,()=>{n.textContent='1'});later(4.500,()=>{n.remove();blow.ready=true;blow.hold=0;idle=0;h.textContent='이제 촛불을\n후~ 불어서 꺼 주세요';sp.hidden=false;if(ana)m.hidden=false;else sp.append(el('small','','마이크가 꺼져 있으면 화면을 눌러도 꺼져요'))});
-    helper=()=>{const f=c.querySelector('.fl:not(.x)');if(!f)return;if(!blow.told){blow.told=true;h.textContent='입을 더 가까이 대고\n후~ 세게 불어 주세요';idle=-2}else{blow.press=true;later(2.500,()=>{blow.press=false})}}})},
+    later(1.500,()=>{n.textContent='2'});later(3,()=>{n.textContent='1'});later(4.500,()=>{n.remove();blow.ready=true;blow.hold=0;idle=0;const can=ana||navigator.mediaDevices?.getUserMedia;h.textContent=can?'이제 촛불을\n후~ 불어서 꺼 주세요':'후~ 불면서\n화면을 톡 눌러 주세요';sp.hidden=!can;if(ana)m.hidden=false;else if(can)sp.append(el('small','','마이크가 꺼져 있으면 화면을 눌러도 꺼져요'))});
+    helper=()=>{const f=c.querySelector('.fl:not(.x)');if(!f)return;if(!blow.told){blow.told=true;h.textContent=ana?'입을 더 가까이 대고\n후~ 세게 불어 주세요':'화면을 톡 누르면\n촛불이 꺼져요';idle=-2}else{blow.press=true;later(2.500,()=>{blow.press=false})}}})},
 
   // 손끝에 트리의 빛 모으기 → 하늘에 글씨로 터짐
   magic(){guide('magic',function play(){mg={c:0,on:false,done:false,m:[],p:[W/2,H*.5]};helper=()=>{mg.p=[W/2,H*.52];mg.on=mg.auto=true};const h=tip('트리에 손가락을 대고\n꾹 누르고 계세요','9vh');h.id='mh';enter('magic',h)})}
@@ -515,8 +517,8 @@ function magic(dt){
 const inkTop=()=>H*.05,inkH=()=>H*.60;
 // 스노글로브 배치와 폰 움직임
 function layGlobe(){const r=Math.min(W*.46,H*.285),base=hor0+EYE*S0*.70;G.r=r;G.cx=W/2;G.cy=base-r*.64;const g=$('glass'),s=$('stand');if(g){g.style.cssText=`left:${G.cx-r}px;top:${G.cy-r}px;width:${r*2}px;height:${r*2}px`;s.style.cssText=`left:${G.cx-r*.74}px;top:${G.cy+r*.86}px;width:${r*1.480}px;height:${r*.40}px`}}
-let moving=false,last3=null;const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
-async function motion(){if(moving||!('DeviceMotionEvent'in window))return;try{if(DeviceMotionEvent.requestPermission&&await DeviceMotionEvent.requestPermission()!=='granted')return;moving=true;addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;const k=ios?-1:1;G.gx=clamp(-a.x*k/9.800,-1,1);G.gy=clamp(a.y*k/9.800,-1,1);if(Math.hypot(G.gx,G.gy)<.25)G.gy=.25;if(last3){const d=Math.hypot(a.x-last3[0],a.y-last3[1],a.z-last3[2]);if(d>7)G.E=Math.min(3,G.E+d*.035)}last3=[a.x,a.y,a.z]})}catch{}}
+let moving=false,last3=null;
+async function motion(){if(moving||!('DeviceMotionEvent'in window))return;try{if(ios&&DeviceMotionEvent.requestPermission&&await DeviceMotionEvent.requestPermission()!=='granted')return;moving=true;addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;const k=ios?-1:1;G.gx=clamp(-a.x*k/9.800,-1,1);G.gy=clamp(a.y*k/9.800,-1,1);if(Math.hypot(G.gx,G.gy)<.25)G.gy=.25;if(last3){const d=Math.hypot(a.x-last3[0],a.y-last3[1],a.z-last3[2]);if(d>7)G.E=Math.min(3,G.E+d*.035)}last3=[a.x,a.y,a.z]})}catch{}}
 function seasons(dt){const g=$('glass'),s=$('stand');if(g){const r=Math.sin(time*17)*Math.min(G.E,2)*2.600;g.style.transform=`rotate(${r}deg)`;s.style.transform=`rotate(${r*.35}deg)`}
   if(G.end)return;if(G.E>.5&&!still)idle=Math.min(idle,2);G.acc+=Math.max(0,G.E-.12)*dt*.42;if(G.acc<.62)return;G.acc=0;G.n++;chime(G.n*2);shine();view.quake=.7;flash(G.cx,G.cy);burst(G.cx,G.cy,260,420,60);
   const h=$('gh');if(h)h.textContent=SEASON[G.n].t+(G.n<4?'\n또 흔들어 보세요':'');if(G.n===4){G.end=true;flareUp=1;for(let i=0;i<7;i++)shell(null,null,.4+i*.5);later(6,()=>done('사계절 내내 행복하세요',btn('한 번 더 보기',()=>FEATURE.globe())))}}
@@ -539,7 +541,7 @@ function candle(dt){
   if(blow.hold>.32){blow.hold=0;const d=[...c.children].find(d=>!d.querySelector('.x'));if(d)snuff(d)}
 }
 function snuff(d){const f=d.querySelector('.fl');if(blow.out||f.classList.contains('x'))return;f.classList.add('x');idle=0;chime(2);const r=d.getBoundingClientRect();burst(r.left+r.width/2,r.top-20,30,120,-60);
-  const n=$('candles').querySelectorAll('.fl:not(.x)').length;$('ch').textContent=n?`잘하셨어요! ${n}개 남았어요\n한 번 더 후~`:'';if(!n){blow.out=true;$('meter')?.remove();$('spot')?.remove();$('skip')?.remove();micOff();later(1.500,wish)}}
+  const n=$('candles').querySelectorAll('.fl:not(.x)').length;$('ch').textContent=n?`잘하셨어요! ${n}개 남았어요\n${ana?'한 번 더 후~':'한 번 더 톡!'}`:'';if(!n){blow.out=true;$('meter')?.remove();$('spot')?.remove();$('skip')?.remove();micOff();later(1.500,wish)}}
 function wish(){if(mode!=='candle')return;dimT=1;$('candles')?.remove();shine();boom(0);flash(W/2,H*.6);view.quake=1;flareUp=1.500;for(let i=0;i<8;i++)shell(null,null,i*.45);
   const m=$('mode');for(let i=0;i<16;i++){const l=el('div','lan');l.style.cssText=`left:${i?Math.random()*86:36}%;--s:${i?.28+Math.random()*.4:1.100};--d:${10+Math.random()*7}s;animation-delay:${i*.45}s`;m.prepend(l)}
   const t=tip('소원이 하늘로 올라가요\n꼭 이루어질 거예요','10vh');m.append(t);later(7,()=>done('소원이 하늘에 닿았어요'))}
@@ -580,12 +582,12 @@ function begin(){
   let t=T+3.900;
   if(who.draw&&gl){cue(t,()=>{nameT=0;show('greet',false)});cue(t+.9,()=>{ink=who.ink.map(s=>s.map(p=>[p[0]*W,inkTop()+p[1]*inkH()]));redot();inkN=0;inkV=Math.max(90,inkDots.length/7)});t+=9.400;cue(t,()=>{const n=Math.ceil(inkDots.length/850);shape(inkDots.filter((_,i)=>i%n===0),0);ink=[];redot();boom(.8)});cue(t+4.800,()=>{nameT=1;show('greet',true)});t+=5}
   else{if(!who.draw)cue(t,()=>say(LOVE,1));t+=3.800}
-  cue(t,()=>{show('line',false);dropGifts()});cue(t+3,()=>{if(!mode&&!gifts.some(g=>g.seen)){say('선물이 '+gifts.length+'개 나왔어요\n화면을 눌러 첫 번째를 열어 주세요');point(gifts[0]);waitFor(16,()=>openGift(gifts[0]))}});
+  cue(t,()=>{show('line',false);dropGifts()});cue(t+3,()=>{if(!mode&&!gifts.some(g=>g.seen)){say('화면을 눌러 주세요');point(gifts[0]);waitFor(16,()=>openGift(gifts[0]))}});
 }
 let nameT=1,inkV=200,last=0,slow=0;
 function frame(ms){
   requestAnimationFrame(frame);if(document.hidden)return;const raw=(ms-last)/1000;last=ms;const dt=clamp(raw,0,.05);time+=dt;
-  if(raw<.3){slow=slow*.96+raw*.04;if(slow>.034&&time>2.500&&use>.5){use-=.1;slow=.018}}
+  if(raw<.3){slow=slow*.96+raw*.04;if(slow>.034&&time>2.500){if(use>.55){use-=.15;slow=.018}else if(cap>1.1){cap-=.35;slow=.018;setup()}}}
   ang+=spin*dt;spin*=Math.exp(-dt*1.800);
   G.on+=((mode==='globe'?1:0)-G.on)*Math.min(1,dt*4);camera(dt);{const t=mode==='globe'?SEASON[G.n].sea:[...sea.slice(0,3),0],k=Math.min(1,dt*1.800);for(let i=0;i<4;i++)sea[i]+=(t[i]-sea[i])*k}
   if(!live){if(pre>=0){pre+=dt;const j=Math.min(pre/.9,1);big.yaw=.55+Math.sin(pre*46)*.09*j;big.x=Math.sin(pre*61)*.03*j;big.y=Math.abs(Math.sin(pre*23))*.07*j;big.open=.06+.05*Math.sin(pre*38)*j;const m=mouth();burst(m[0]+(Math.random()-.5)*S*1.200,m[1],3,110,60,240*j);if(pre>(still?0:.95))begin()}
@@ -599,6 +601,11 @@ function frame(ms){
 }
 let down=null,moved=0;
 stage.addEventListener('pointerdown',()=>{wait=0},true);
+// 안드로이드 크롬은 화면을 쓸고 난 직후의 누름을 버릴 때가 있다 → 버튼을 뗐는데 클릭이 안 오면 대신 눌러 준다
+let press=null;
+addEventListener('pointerdown',e=>{press={b:e.target.closest?.('button'),x:e.clientX,y:e.clientY}},true);
+addEventListener('click',()=>{press=null},true);
+addEventListener('pointerup',e=>{const p=press;if(!p?.b||Math.hypot(e.clientX-p.x,e.clientY-p.y)>18)return;setTimeout(()=>{if(press===p&&p.b.isConnected&&!p.b.disabled){press=null;p.b.click()}},120)},true);
 stage.onpointerdown=e=>{if(e.target.closest('button'))return;down=[e.clientX,e.clientY];moved=0;if(mode!=='candle')idle=0;if(mode==='write'&&inkN>=inkDots.length){pen=[[e.clientX,e.clientY]];ink.push(pen);redot();$('wh')?.classList.remove('v')}if(mode==='candle'&&blow.ready&&!blow.out){const d=[...$('candles').children].find(d=>!d.querySelector('.x'));if(d)snuff(d)}if(mode==='magic'&&!mg.done){mg.on=true;mg.p=[e.clientX,e.clientY]}};
 stage.onpointermove=e=>{if(!down)return;const d=e.clientX-down[0],y=e.clientY-down[1];moved+=Math.hypot(d,y);
   idle=mode==='candle'?idle:Math.min(idle,0);if(mode==='write'){if(pen&&Math.hypot(e.clientX-pen[pen.length-1][0],e.clientY-pen[pen.length-1][1])>2.500){pen.push([e.clientX,clamp(e.clientY,inkTop(),inkTop()+inkH())]);redot();burst(e.clientX,e.clientY,3,90,160)}}
