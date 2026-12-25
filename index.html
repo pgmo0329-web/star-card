@@ -525,9 +525,10 @@ let blow={b:0,hold:0,out:true,press:false},micS=null,ana=null,micB=null,quiet=0;
 async function mic(h,m){
   const no=()=>{};
   if(!navigator.mediaDevices?.getUserMedia)return no();
-  try{micS=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(mode!=='candle')return micOff();hush(true);const a=ac||new(window.AudioContext||window.webkitAudioContext)();await a.resume().catch(()=>{});if(blow.ready){m.hidden=false;$('spot')?.querySelector('small')?.remove()}ana=a.createAnalyser();ana.fftSize=1024;a.createMediaStreamSource(micS).connect(ana);micB=new Uint8Array(1024);quiet=0}catch{no()}
+  session('play-and-record');
+  try{micS=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(mode!=='candle')return micOff();hush(true);const a=ac||new(window.AudioContext||window.webkitAudioContext)();await a.resume().catch(()=>{});if(blow.ready){m.hidden=false;$('spot')?.querySelector('small')?.remove()}ana=a.createAnalyser();ana.fftSize=1024;a.createMediaStreamSource(micS).connect(ana);micB=new Uint8Array(1024);quiet=0}catch{session('playback');no()}
 }
-function micOff(){if(micS){micS.getTracks().forEach(t=>t.stop());micS=null;ana=null;hush(false)}}
+function micOff(){if(micS){micS.getTracks().forEach(t=>t.stop());micS=null;ana=null;hush(false);if(ac)unmute()}}
 function candle(dt){
   if(blow.out)return;let v=blow.press&&blow.ready?1:0;if(ana){ana.getByteTimeDomainData(micB);let s=0;for(const x of micB)s+=((x-128)/128)**2;const q=Math.sqrt(s/micB.length);quiet=quiet?Math.min(quiet*1.002+.0001,mix(quiet,q,.02)):Math.min(q,.05);v=Math.max(v,clamp((q-quiet-.03)/.10))}
   if(!blow.ready)v*=.25;blow.b+=(v-blow.b)*Math.min(1,dt*9);const c=$('candles');c?.style.setProperty('--b',blow.b.toFixed(2));if(!blow.ready)return;
@@ -627,13 +628,22 @@ const hush=v=>{if(bus)bus.gain.setTargetAtTime(v?0:1,ac.currentTime,.2)};
 function chime(i){if(ac)[0,2,4].forEach((d,k)=>{const q=d+i,n='CDEFGAB'[q%7];bell(hz(n,1+(q/7|0)),ac.currentTime+.02+k*.08,.10,2)})}
 function shine(){if(ac)['C','E','G','C','E','G'].forEach((n,i)=>bell(hz(n,2+(i/3|0)),ac.currentTime+.02+i*.045,.06,2.600))}
 function boom(d){if(!ac)return;const t=ac.currentTime+.02+d,n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),L=ac.sampleRate*1.200|0,b=ac.createBuffer(1,L,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<L;i++)x[i]=(Math.random()*2-1)*(1-i/L)**3;n.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(90,t+.9);g.gain.value=.55;n.connect(f).connect(g).connect(out);n.start(t)}
-function music(){if(ac){if(!bus&&song<SONGS.length)playSong();else ac.resume();return}
+// 아이폰은 무음 모드에서 웹 소리를 막는다 → 소리 종류를 '재생'으로 바꾸고, 무음 파일을 함께 틀어 음악 앱처럼 나오게 한다
+let quietEl=null;
+const session=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch{}};
+function unmute(){
+  session('playback');
+  if(!quietEl){const n=8000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>[...s].forEach((c,i)=>{b[o+i]=c.charCodeAt(0)});w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
+    let s='';for(const x of b)s+=String.fromCharCode(x);quietEl=document.createElement('audio');quietEl.loop=true;quietEl.setAttribute('playsinline','');quietEl.src='data:audio/wav;base64,'+btoa(s)}
+  quietEl.play().catch(()=>{});
+}
+function music(){unmute();if(ac){if(!bus&&song<SONGS.length)playSong();else ac.resume();return}
   try{ac=new(window.AudioContext||window.webkitAudioContext)();const m=ac.createGain();m.gain.value=.85;m.connect(ac.destination);out=ac.createGain();out.connect(m);
     const c=ac.createConvolver(),n=ac.sampleRate*3.200|0,b=ac.createBuffer(2,n,ac.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3}
     c.buffer=b;const w=ac.createGain();w.gain.value=.55;out.connect(c).connect(w).connect(m);ac.resume();bus=ac.createGain();bus.connect(out);verse(ac.currentTime+.350,bus)}catch{ac=null}}
 // 소리가 막혔거나 전화로 끊겼으면, 다음에 화면을 누를 때 바로 되살리기
-for(const t of['touchend','pointerup','click'])addEventListener(t,()=>{if(ac&&ac.state!=='running')ac.resume().catch(()=>{})},true);
-document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+for(const t of['touchend','pointerup','click'])addEventListener(t,()=>{if(!ac)return;if(ac.state!=='running')ac.resume().catch(()=>{});if(quietEl?.paused&&!micS)unmute()},true);
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden){ac.suspend();quietEl?.pause()}else{ac.resume();quietEl?.play().catch(()=>{})}});
 
 /* ───── 빛 편지 링크: 글씨는 서버 없이 링크 안에만 담깁니다 ───── */
 const hosted=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname),A64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
